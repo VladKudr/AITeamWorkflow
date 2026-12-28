@@ -1,0 +1,14 @@
+interface:
+  display_name: Аудит покрытия и тест-кейсы Zephyr
+  short_description: Сверка доработки, кода и текущих тестов с субагентами
+  default_prompt: Используй $openspec-zephyr для аудита доработки по репозиторию и
+    текущим тест-кейсам.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

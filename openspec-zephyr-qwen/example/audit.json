@@ -1,0 +1,10 @@
+{
+ "scope":"описание §1, локальный снимок rev42, выгрузка Z1",
+ "complete":{"requirements":true,"manual":true,"auto":true},
+ "inventory":[{"id":"Z1","kind":"manual","source":"export.csv строки 2–3","note":"Оставить, проверяет ноль"}],
+ "checks":[
+  {"id":"R1","source":"§1","rule":"При 0 вернуть 0","code":"rev42 calc.py:8","evidence":[{"id":"Z1","status":"full","proof":"Шаг 2, вход 0, ответ 0"}]},
+  {"id":"R2","source":"§1","rule":"При 1 вернуть 2","code":"rev42 calc.py:9","evidence":[]}
+ ],
+ "cases":[{"id":"NEW-1","action":"new","refs":["R2"],"name":"Удвоение единицы","objective":"Проверить ответ для 1","pre":"Публичный тестовый сервис без авторизации и записи данных. Открыть HTTP-клиент.","steps":[["Отправить GET без тела","https://demo.example/double?n=1","HTTP 200, тело 2"]]}]
+}
