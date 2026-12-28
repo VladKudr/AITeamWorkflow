@@ -3,7 +3,7 @@ import json
 import sys
 import re
 from pathlib import Path
-from export import build, index, require, valid, write
+from export import execution, build, index, require, valid, write
 
 
 def audit(data, out):
@@ -52,6 +52,11 @@ def audit(data, out):
                           ', '.join(i for i,e in ev.items() if e['status']=='full'),', '.join(links[key]),q])
         matrix.append([key,check['source'],check['rule'],check['code'],*states,current,
                        '\n'.join(proofs),', '.join(links[key]),q])
+    steps, cards, details = execution(data, links)
+    for sheet in (scenarios, matrix):
+        sheet[0].append('Предусловия и пошаговое прохождение')
+        for row in sheet[1:]:
+            row.append(details[row[0]])
     table = [['ID','Тип','Уровень','Источник','Связи','Решение']]
     for i,t in inv.items():
         table.append([i,t['kind'],t['level'],t['source'],', '.join(linked[i]),t['note']])
@@ -65,6 +70,9 @@ def audit(data, out):
         report.append(label+' — '+(f'{len(ids)}/{n} ({100*len(ids)/n:.1f}%)' if known else
                                    f'подтверждено {len(ids)}, оценка неполная'))
     out.mkdir(parents=True, exist_ok=False)
+    write(out/'steps.csv', steps)
+    (out/'test-cases.md').write_text(cards,encoding='utf-8')
+    report.append(f'Ручной прогон — {len(set(r[0] for r in steps[1:]))} кейс(ов), {len(steps)-1} шаг(ов). См. test-cases.md и steps.csv')
     write(out/'scenarios.csv',scenarios)
     write(out/'coverage.csv',matrix)
     write(out/'inventory.csv',table)
